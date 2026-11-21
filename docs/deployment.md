@@ -23,6 +23,13 @@ The sync uses `https://localshelf.uk/api/relay` by default (Actions variable `SP
 
 `vercel.json` runs functions in London (`lhr1`), next to the library's catalogue. The catalogue refused requests from Vercel's default US region with HTTP 405, and London is faster anyway.
 
+## Firewall rules
+
+Set in the Vercel dashboard (Firewall > Rules), not in the repo. Both deny:
+
+- **Block AI crawlers on title pages:** GPTBot and ClaudeBot on `/title/`, backing up `robots.ts`. Each first visit to a title is an ISR write.
+- **UK only on search and item pages:** outside GB, requests to paths matching `^/(search|item)` are denied unless the user agent is a search or link-preview crawler (Googlebot, bingbot, Slackbot, WhatsApp and so on). These pages hit the library live. Keep it scoped to those paths: a site-wide country rule locks out visitors abroad.
+
 ## Connecting localshelf.uk
 
 1. Vercel project > **Settings > Domains** > add `localshelf.uk` (connected to Production, no redirect) and `www.localshelf.uk` (**redirect** to `localshelf.uk`, 308). Not the other way round: canonical URLs, the sitemap and social cards all use the apex.
