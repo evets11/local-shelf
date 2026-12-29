@@ -19,7 +19,7 @@ const uniq = (xs: Branch[]) => [...new Set(xs)].sort();
 
 /**
  * Build a catalogue Title from a list card, its full record (null: reuse prev), and holdings.
- * Shared by the nightly sync and the live full-catalogue record lookup.
+ * Shared by the catalogue sync and the live full-catalogue record lookup.
  */
 export function buildTitle(
   kind: Kind,
@@ -58,7 +58,7 @@ export function buildTitle(
     const physical = !isEItem(rec);
     const fresh = physical && holdings !== null;
     const hs = physical ? (holdings ?? staleHoldings ?? prev?.holdings ?? []) : [];
-    // Without a full record (nightly CI for known titles), full-derived fields come from prev.
+    // Without a full record (CI sync for known titles), full-derived fields come from prev.
     let genres = full || !prev ? normaliseBookGenres(base.subjects, bucket) : prev.genres;
     let audience: Title["audience"];
     if (kind === "book" && bucket) audience = bucket === "junior" ? "children" : "adult";

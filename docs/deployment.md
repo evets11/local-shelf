@@ -6,13 +6,21 @@ Local Shelf is built for Vercel and served at https://localshelf.uk (registered 
 
 1. Push the repo to GitHub.
 2. In Vercel, **Add New > Project**, import the repo. The defaults work (framework Next.js, `npm run build`). No environment variables are required: `CONTACT_URL` (sent to the library) defaults to the GitHub repo Vercel deploys from (`src/lib/source.ts`).
-3. In the GitHub repo settings, optionally add the Actions secrets `TMDB_API_KEY` and `OMDB_API_KEY`. The nightly sync commits refreshed `data/` files, which triggers a Vercel redeploy.
+3. In the GitHub repo settings, optionally add the Actions secrets `TMDB_API_KEY` and `OMDB_API_KEY`. The twice-weekly sync commits refreshed `data/` files, which triggers a Vercel redeploy.
 
 The free Hobby plan is enough for the traffic and build size (about 10,000 static pages, ~1 minute). Check Vercel's terms about donations if the site starts taking significant money.
 
+## Deployment storage
+
+Hobby includes 10 GB of [deployment storage](https://vercel.com/docs/deployment-storage), and going over can block deploys. A build is about 1.7 GB, nearly all of it prerendered title pages, and every push to `main` makes one, including each sync.
+
+Keep the production retention policy at 1 day (Settings > Build and Deployment > Deployment Retention Policy). Hobby still always keeps the last 3 production deployments, and expired ones can take 48 hours or more to go. That's why the sync runs twice a week, not nightly.
+
+If the account is blocked the relay is down too, so syncs fail until it's lifted.
+
 ## Sync relay token
 
-The nightly sync reaches the library through the site (see [Data and sync](data-and-sync.md#the-sync-relay-srcappapirelayroutets)). Generate a long random token (`openssl rand -hex 32`) and set it as:
+The sync reaches the library through the site (see [Data and sync](data-and-sync.md#the-sync-relay-srcappapirelayroutets)). Generate a long random token (`openssl rand -hex 32`) and set it as:
 
 - Vercel: Settings > Environment Variables > `SPYDUS_RELAY_TOKEN` (Production), then redeploy.
 - GitHub: Settings > Secrets and variables > Actions > New repository secret > `SPYDUS_RELAY_TOKEN`.

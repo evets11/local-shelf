@@ -1,5 +1,5 @@
 // Fetch UK book prize lists from Wikipedia and find which books the library holds.
-// Writes data/prizes.json; the nightly sync then keeps the matched records in the catalogue.
+// Writes data/prizes.json; the catalogue sync then keeps the matched records in the catalogue.
 //
 // Usage: npm run prizes -- [--force] [--offline] [--max-searches N]
 //   --force          run even if the lists were checked in the last 6 days
@@ -64,7 +64,7 @@ if (!(Number.isInteger(MAX_SEARCHES) && MAX_SEARCHES >= 0)) {
   );
   process.exit(64);
 }
-/** Wikipedia is checked weekly; the nightly workflow calls this every night. */
+/** Wikipedia is checked weekly; the sync workflow calls this on every run. */
 const MIN_DAYS_BETWEEN = 6;
 
 const log = (...a: unknown[]) => console.log(...a);
@@ -311,7 +311,7 @@ async function main() {
     (a, b) => order.get(a.prize)! - order.get(b.prize)! || searchOrder(a, b),
   );
   writeJson(OUT, {
-    // After a failure, don't wait a week: the next nightly run tries again.
+    // After a failure, don't wait a week: the next run tries again.
     checkedAt: OFFLINE || failed ? prev.checkedAt : now,
     entries,
   } satisfies PrizesFile);

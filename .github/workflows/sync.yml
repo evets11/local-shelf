@@ -2,7 +2,9 @@ name: Sync library catalogue
 
 on:
   schedule:
-    - cron: "30 3 * * *" # nightly, 03:30 UTC
+    # Mon and Thu, 03:30 UTC. Each sync is a ~1.7 GB Vercel deployment and Hobby storage is 10 GB,
+    # so think twice before running it more often (docs/deployment.md).
+    - cron: "30 3 * * 1,4"
   # Run by hand: Actions > Sync library catalogue > Run workflow.
   workflow_dispatch:
 
@@ -16,7 +18,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 150 # ~1h nightly; first run of a new kind is longer
+    timeout-minutes: 150 # ~1h usually; first run of a new kind is longer
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -36,7 +38,7 @@ jobs:
           key: sync-caches-${{ github.run_id }}
           restore-keys: sync-caches-
       # Weekly in practice: the script skips itself if it ran in the last 6 days. Runs before the
-      # sync so newly found prize books join the catalogue the same night.
+      # sync so newly found prize books join the catalogue in the same run.
       - name: Prize lists (Wikipedia, plus library lookups for new books)
         id: prizes
         continue-on-error: true
@@ -82,7 +84,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes"
           else
-            git commit -m "chore: nightly catalogue sync"
+            git commit -m "chore: catalogue sync"
             git pull --rebase
             git push
           fi

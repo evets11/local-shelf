@@ -29,7 +29,7 @@ The catalogue snapshot is in `data/`, so no sync is needed to run it. See [Devel
 Everything is in [`docs/`](docs/README.md):
 
 - [Architecture](docs/architecture.md): routes, data flow, key modules
-- [Data and sync](docs/data-and-sync.md): the library catalogue, robots.txt rules, the nightly sync, enrichment, live lookups
+- [Data and sync](docs/data-and-sync.md): the library catalogue, robots.txt rules, the twice-weekly sync, enrichment, live lookups
 - [Development](docs/development.md): setup, env vars, tests, local production builds, QA checklist
 - [Deployment](docs/deployment.md): Vercel, the localshelf.uk domain, search consoles, donations
 - [PWA](docs/pwa.md): installable app, service worker, iOS polish
@@ -41,7 +41,7 @@ AI coding agents: start with [CLAUDE.md](CLAUDE.md).
 
 ## Being a good neighbour
 
-The catalogue is a public council service. The nightly sync makes at most two requests at a time with a delay, identifies itself in its User-Agent, and avoids paths disallowed by `robots.txt` apart from one search per list (seven a run, occasionally a few more if a result set expires) and a weekly handful of searches for newly listed prize books. Live searches are relayed only when someone searches, cached for 10 minutes and capped. If the library would rather we did this differently, we'll change it. Details in [Data and sync](docs/data-and-sync.md).
+The catalogue is a public council service. The sync makes at most two requests at a time with a delay, identifies itself in its User-Agent, and avoids paths disallowed by `robots.txt` apart from one search per list (seven a run, occasionally a few more if a result set expires) and a weekly handful of searches for newly listed prize books. Live searches are relayed only when someone searches, cached for 10 minutes and capped. If the library would rather we did this differently, we'll change it. Details in [Data and sync](docs/data-and-sync.md).
 
 ## Support
 

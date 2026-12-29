@@ -77,8 +77,8 @@ export function LiveAvailability({ irn, initial, snapshot, preloaded }: Props) {
         )}
         {state.kind === "error" && (
           <>
-            Couldn&apos;t reach the library just now. Showing last night&apos;s
-            snapshot.
+            Couldn&apos;t reach the library just now. Showing what we
+            found at our last check.
           </>
         )}
       </div>
@@ -107,7 +107,7 @@ export function LiveAvailability({ irn, initial, snapshot, preloaded }: Props) {
                     : h.collection}
                 </p>
               </div>
-              {/* Last night's status could be stale, so it waits for the live check. */}
+              {/* The last sync's status could be stale, so it waits for the live check. */}
               {state.kind === "loading" ? (
                 <Bone className="h-5 w-24 shrink-0 rounded-full" />
               ) : (

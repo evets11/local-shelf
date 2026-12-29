@@ -2,7 +2,7 @@
 
 # Local Shelf: guide for AI agents
 
-Local Shelf (https://localshelf.uk) is an unofficial community site for browsing what Brighton & Hove Libraries lend: films/TV on DVD, books and audiobooks. Next.js 16 App Router, React 19, Tailwind v4, TypeScript. Data comes from the library's Spydus catalogue via a nightly sync. Read [docs/README.md](docs/README.md) for the full map; this file is the short list of things that bite.
+Local Shelf (https://localshelf.uk) is an unofficial community site for browsing what Brighton & Hove Libraries lend: films/TV on DVD, books and audiobooks. Next.js 16 App Router, React 19, Tailwind v4, TypeScript. Data comes from the library's Spydus catalogue via a twice-weekly sync. Read [docs/README.md](docs/README.md) for the full map; this file is the short list of things that bite.
 
 ## Before you change anything
 

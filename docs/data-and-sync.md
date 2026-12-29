@@ -27,7 +27,7 @@ Requests identify themselves in the User-Agent (`LocalShelf community catalogue`
 - Records use MARC-8 escapes for diacritics; `parse.ts` repairs them and NFC-normalises text.
 - Titles are cleaned of GMDs ("[videorecording]") and edition markers, and subtitle colons are tidied ("Memoir : a life" becomes "Memoir: a life").
 
-## The nightly sync (`scripts/sync.ts`)
+## The catalogue sync (`scripts/sync.ts`)
 
 Runs one search per list, newest first, walks result pages, then fetches full records and holdings:
 
@@ -63,9 +63,9 @@ Finds which books from UK prize lists the library holds, for `/prizes`, the "Pri
 3. **Library searches** only for books not found in the index: one keyword search (title plus surname, books and audiobooks together), then a FULL fetch per matching record for its BRN. Capped at 40 searches a run (`--max-searches`). Books the library doesn't hold are searched again about every 28 days, up to 6 times, since libraries often buy them after a shortlist. Found books aren't searched again.
 4. **Output:** `data/prizes.json`, every listed book with its matches (one record per format).
 
-The nightly sync then **pins** matched records into the book and audiobook catalogues (`pinned: true`) using only allowed paths: the BRN lookup for the full record and XHLD for holdings. A pinned record the library has withdrawn keeps its last known title and doesn't count towards the sync's abort. Pinned titles stay out of "New to the library" and sort after real arrivals in "Newest".
+The sync then **pins** matched records into the book and audiobook catalogues (`pinned: true`) using only allowed paths: the BRN lookup for the full record and XHLD for holdings. A pinned record the library has withdrawn keeps its last known title and doesn't count towards the sync's abort. Pinned titles stay out of "New to the library" and sort after real arrivals in "Newest".
 
-The workflow runs it nightly, but it skips itself unless the lists are at least 6 days old, so it's weekly in practice. Run it by hand with `npm run prizes -- --force`. Raw Wikipedia pages and library searches are cached in `.cache/`, and `--offline` re-parses them without any requests. `npm run sync -- --pinned-only` refreshes just the pinned records, leaving everything else as it was (handy after a local prizes run).
+The workflow runs it before every sync, but it skips itself unless the lists are at least 6 days old, so it's weekly in practice. Run it by hand with `npm run prizes -- --force`. Raw Wikipedia pages and library searches are cached in `.cache/`, and `--offline` re-parses them without any requests. `npm run sync -- --pinned-only` refreshes just the pinned records, leaving everything else as it was (handy after a local prizes run).
 
 The first run searched for about 150 books, once. After that it's roughly 10 to 30 searches when a longlist or shortlist is announced.
 
@@ -94,7 +94,7 @@ Matches films to Wikidata for IMDb ids, Rotten Tomatoes and Metacritic scores, Y
 
 | File | In git? | What |
 | --- | --- | --- |
-| `catalog-films.json`, `catalog-books.json`, `catalog-audiobooks.json` | yes | the catalogue, rewritten nightly |
+| `catalog-films.json`, `catalog-books.json`, `catalog-audiobooks.json` | yes | the catalogue, rewritten by each sync |
 | `film-extras.json` | yes | Wikidata/OMDb extras by IRN |
 | `prizes.json` | yes | prize-list books and the library records that hold them |
 | `wikidata-cache.json`, `tmdb-cache.json` | no (Actions cache) | enrichment caches |
@@ -102,7 +102,7 @@ Matches films to Wikidata for IMDb ids, Rotten Tomatoes and Metacritic scores, Y
 
 ## The sync relay (`src/app/api/relay/route.ts`)
 
-The catalogue refuses requests from outside the UK (HTTP 405). Vercel functions run in London (`vercel.json`), so live lookups work. GitHub's runners are in the US, so the nightly sync fetches through the site's `/api/relay`:
+The catalogue refuses requests from outside the UK (HTTP 405). Vercel functions run in London (`vercel.json`), so live lookups work. GitHub's runners are in the US, so the sync fetches through the site's `/api/relay`:
 
 - Off unless `SPYDUS_RELAY_TOKEN` (32+ characters) is set on Vercel. Requests need it as a `Bearer` token; a wrong or missing one gets a 404 marked `X-Relay-Error`, which the sync reports as a relay config problem.
 - Only the sync's catalogue paths: `ENQ/OPAC/BIBENQ?…` list searches and BRN lookups, and `PAGE`/`FULL`/`XHLD` pages, checked after URL parsing (encoded `..` is refused). Anything else: 400.
@@ -112,4 +112,4 @@ The catalogue refuses requests from outside the UK (HTTP 405). Vercel functions 
 
 ## The GitHub Action (`.github/workflows/sync.yml`)
 
-Nightly at 03:30 UTC (and on demand): restore caches, `npm run prizes` (weekly in practice, see above), `npm run sync`, `npm run enrich`, save caches, commit `data/` if it changed (as `localshelf-bot`), then fail the job if any of those steps failed. A sync or enrichment failure never blocks committing what did succeed. Secrets: `SPYDUS_RELAY_TOKEN` (required, see above), `TMDB_API_KEY`, `OMDB_API_KEY` (both optional). The relay address defaults to `https://localshelf.uk/api/relay`; set the repository variable `SPYDUS_RELAY_URL` to override it.
+Mondays and Thursdays at 03:30 UTC (and on demand): restore caches, `npm run prizes` (weekly in practice, see above), `npm run sync`, `npm run enrich`, save caches, commit `data/` if it changed (as `localshelf-bot`), then fail the job if any of those steps failed. A sync or enrichment failure never blocks committing what did succeed. Secrets: `SPYDUS_RELAY_TOKEN` (required, see above), `TMDB_API_KEY`, `OMDB_API_KEY` (both optional). The relay address defaults to `https://localshelf.uk/api/relay`; set the repository variable `SPYDUS_RELAY_URL` to override it.

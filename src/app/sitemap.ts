@@ -8,8 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const updated = new Date(getCatalog("film").generatedAt);
   const pages: MetadataRoute.Sitemap = [
     ...MODES.flatMap((m) => [
-      { url: absolute(m.home), lastModified: updated, changeFrequency: "daily" as const, priority: 1 },
-      { url: absolute(`/browse/${m.slug}`), lastModified: updated, changeFrequency: "daily" as const, priority: 0.8 },
+      { url: absolute(m.home), lastModified: updated, changeFrequency: "weekly" as const, priority: 1 },
+      { url: absolute(`/browse/${m.slug}`), lastModified: updated, changeFrequency: "weekly" as const, priority: 0.8 },
     ]),
     { url: absolute("/prizes"), lastModified: updated, changeFrequency: "weekly", priority: 0.7 },
     { url: absolute("/about"), changeFrequency: "monthly", priority: 0.5 },
@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   const titles = getAllTitles().map((t) => ({
     url: absolute(`/title/${t.irn}`),
-    // Availability (and so the page's description) can change with every nightly sync.
+    // Availability (and so the page's description) can change with every sync.
     lastModified: updated,
     changeFrequency: "weekly" as const,
     priority: 0.6,

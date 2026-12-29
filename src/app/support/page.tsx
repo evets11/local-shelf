@@ -30,7 +30,7 @@ export default function SupportPage() {
         <div className="rounded-2xl border border-line bg-card p-5">
           <h2 className="font-semibold">Where your money goes</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
-            <li>Hosting, the domain name and the nightly catalogue update.</li>
+            <li>Hosting, the domain name and the regular catalogue updates.</li>
             <li>Anything left over goes towards new features.</li>
           </ul>
           <p className="mt-3 text-sm text-muted">

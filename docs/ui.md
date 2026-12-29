@@ -52,7 +52,7 @@ Colours are CSS variables on `<html>` (Tailwind v4 `@theme`): `--color-paper`, `
 - **Sheets** for titles and catalogue results (see [Architecture](architecture.md#sheets-intercepting-routes)). Close with X, Escape, backdrop, Back or swipe down; focus and scroll position return. On one-column layouts "Where to find it" comes before the synopsis.
 - **Trailers** open in their own dialog above the sheet (YouTube no-cookie embed) and stop when closed, however that happens.
 - **Skeletons** (`Skeleton.tsx`) for anything loading: catalogue search results, item sheets, shelf-check pills, My List, covers. They shimmer unless reduced motion is on.
-- **Live shelf checks** show last night's data immediately, with placeholders where the live answer will go.
+- **Live shelf checks** show the last sync's data immediately, with placeholders where the live answer will go.
 - **The featured carousel** is manual only (no autoplay).
 - **Prize books** (`/prizes`, `PrizeShelf`): books or audiobooks, from `?for=books|audiobooks` (links from a collection carry it; otherwise the last collection used), with a Books/Audiobooks switch and that collection's format bar. One card per book, the first of its formats in that collection that passes the viewer's preferences, labelled with its stage. Reached from the sub-bar link on Books and Audiobooks pages, the "Prize winners and shortlists" home rows, title badges and the profile sheet. Rows the preferences empty (adult prizes under Kids, print-only books under eBooks) disappear along with their jump links. The static HTML shows books; the URL's collection is applied in the browser.
 - **The install sheet and offline pill** sit above the tab bar (see [PWA](pwa.md)).

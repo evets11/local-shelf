@@ -85,7 +85,7 @@ const listOf = (names: string[]) =>
       ? (names[0] ?? "")
       : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
 
-/** One plain sentence or two on where to borrow it locally, from the nightly snapshot. */
+/** One plain sentence or two on where to borrow it locally, from the last sync. */
 export function titleLocalSummary(t: Title): string | null {
   if (isEItem(t))
     return "Borrow it free with a Brighton & Hove library card on BorrowBox or Libby.";
@@ -94,8 +94,8 @@ export function titleLocalSummary(t: Title): string | null {
   const held = `Brighton & Hove Libraries have ${copies}, at ${listOf(t.branches)}.`;
   const now =
     t.available > 0
-      ? `At last night's check it was on the shelf${t.availableAt.length ? ` at ${listOf(t.availableAt)}` : ""}.`
-      : `At last night's check ${t.copies === 1 ? "it was" : "every copy was"} out, so reserve it and pick it up at your nearest library.`;
+      ? `When we last checked, it was on the shelf${t.availableAt.length ? ` at ${listOf(t.availableAt)}` : ""}.`
+      : `When we last checked, ${t.copies === 1 ? "it was" : "every copy was"} out, so reserve it and pick it up at your nearest library.`;
   return `${held} ${now}`;
 }
 

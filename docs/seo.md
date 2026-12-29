@@ -24,7 +24,7 @@ Goal: people searching for things like "Brighton library DVDs" or a specific fil
 - **Images:** only TMDB posters are used as share images. The library's cover service can return a blank image and its URLs carry the library's licence key, so otherwise the branded default card is used.
 - **Headings:** every page has one `<h1>`. Collection homes use a visually hidden one (the carousel leads visually); title pages use `<h1>` on the full page and `<h2>` in sheets.
 - **Copy:** keep "Brighton & Hove" and "library" in titles and headings naturally; don't stuff keywords.
-- The sitemap's `lastModified` is the catalogue's last sync, since availability (and so descriptions) can change nightly.
+- The sitemap's `lastModified` is the catalogue's last sync, since availability (and so descriptions) can change with every sync.
 
 ## Checking
 

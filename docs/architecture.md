@@ -4,7 +4,7 @@ Local Shelf is a Next.js 16 App Router site. Almost everything is static: the ca
 
 ```
 Spydus OPAC (brighton-hove.spydus.co.uk) + Wikipedia (prize lists)
-   │  nightly GitHub Action: npm run prizes (weekly), npm run sync, npm run enrich
+   │  twice-weekly GitHub Action: npm run prizes (weekly), npm run sync, npm run enrich
    ▼
 data/catalog-{films,books,audiobooks}.json + data/film-extras.json + data/prizes.json
    │  imported at build time by src/lib/catalog.ts (server only)

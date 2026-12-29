@@ -114,7 +114,7 @@ const LISTS: Record<Kind, ListSpec[]> = {
   ],
 };
 
-/** Nightly XHLD for every physical item; e-items (BorrowBox/Libby) have no copies to locate. */
+/** XHLD for every physical item; e-items (BorrowBox/Libby) have no copies to locate. */
 const wantsHoldings = (r: ListRecord) => !isEItem(r);
 
 // ---------- raw html cache ----------

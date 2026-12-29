@@ -3,7 +3,7 @@ name: CI
 on:
   push:
     branches: [main]
-    # The nightly sync only changes data/; Vercel's build covers that.
+    # The catalogue sync only changes data/; Vercel's build covers that.
     paths-ignore: ["data/**"]
   pull_request:
   # Manual runs (force pushes can skip the path-filtered push trigger).

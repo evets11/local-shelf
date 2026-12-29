@@ -3,7 +3,7 @@ import { USER_AGENT } from "@/lib/spydus/client";
 import { CGI, SPYDUS_BASE } from "@/lib/spydus/urls";
 
 /**
- * GET /api/relay?path=<catalogue path>: fetches one library catalogue page for the nightly sync.
+ * GET /api/relay?path=<catalogue path>: fetches one library catalogue page for the catalogue sync.
  *
  * The catalogue only answers UK traffic and GitHub's runners are in the US, so the sync goes
  * through this route (Vercel functions run in London, see vercel.json). It's off unless
